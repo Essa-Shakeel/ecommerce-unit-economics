@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" style="--accent:#0e7490">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-commerce Unit Economics · Free Open-Source Calculator</title>
+<meta name="description" content="Contribution margin per order, break-even CAC and the ROAS your ads must hit.">
+<meta property="og:title" content="E-commerce Unit Economics">
+<meta property="og:description" content="Contribution margin per order, break-even CAC and the ROAS your ads must hit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/ecommerce-unit-economics/">
+<meta property="og:image" content="https://essa-shakeel.github.io/ecommerce-unit-economics/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/ecommerce-unit-economics/assets/og.png">
+<meta name="theme-color" content="#0e7490">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7490'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#74 · Business & Freelance</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/ecommerce-unit-economics">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>E-commerce Unit Economics</h1>
+    <p class="lead">Contribution margin per order, break-even CAC and the ROAS your ads must hit.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>One average order</h2>
+      <p class="muted">Use your last 90 days of orders. Percentages are of the net price after discount. Your entries are saved in this browser only.</p>
+      <div class="row">
+        <label class="field"><span>Price paid ($)</span><input type="number" name="price" value="58" min="0" step="any"></label>
+        <label class="field"><span>Discount (%)</span><input type="number" name="discount" value="8" min="0" max="100" step="any"></label>
+        <label class="field"><span>Return rate (%)</span><input type="number" name="returnRate" value="7" min="0" max="100" step="any"><small>Refunded orders lose the sale</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Product cost, COGS ($)</span><input type="number" name="cogs" value="17.40" min="0" step="any"></label>
+        <label class="field"><span>Shipping to customer ($)</span><input type="number" name="shipping" value="9.85" min="0" step="any"></label>
+        <label class="field"><span>Packaging ($)</span><input type="number" name="packaging" value="1.36" min="0" step="any"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Payment fee (%)</span><input type="number" name="payPct" value="2.9" min="0" step="any"></label>
+        <label class="field"><span>Payment fee per order ($)</span><input type="number" name="payFixed" value="0.30" min="0" step="any"></label>
+        <label class="field"><span>Platform fee (%)</span><input type="number" name="platformPct" value="0" min="0" step="any"><small>Marketplace cut, if any</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Customer acquisition cost, CAC ($)</span><input type="number" name="cac" value="38" min="0" step="any"></label>
+        <label class="field"><span>Orders per customer</span><input type="number" name="orders" value="2.6" min="1" step="any"><small>Including the first order</small></label>
+      </div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div class="chart short"><canvas id="chart" role="img" aria-label="Donut chart of where the net price of one order goes: costs and contribution"></canvas></div>
+      <h3>Per order</h3>
+      <div id="table"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>The model works on one average order. The net price is <code>price x (1 - discount)</code>. Each cost is taken from the net price: product cost, shipping, packaging, the payment fee, any platform fee and returns.</p>
+    <p><strong>Payment fee</strong> is <code>net price x fee % + fixed fee</code>. The sample uses 2.9% plus 0.30 per order, so a $50 order pays $1.75.</p>
+    <p><strong>Returns.</strong> A refunded order gives back its net price, so the expected loss is <code>return rate x net price</code>. The product is treated as written off, so its cost stays in the cost lines.</p>
+    <p><strong>Contribution per order</strong> is what is left after those costs. <strong>Customer LTV</strong> is <code>contribution x orders per customer</code>. <strong>LTV:CAC</strong> is LTV divided by CAC. <strong>Break-even CAC</strong> equals LTV, and <strong>break-even ROAS</strong> is <code>net price / contribution</code>.</p>
+    <p>Limits: one average order hides the mix of product sizes and customers. Fees change over time, and this does not include staff, rent, software or ad spend beyond CAC. Figures are editable; verify the payment processor rate on your own statement.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/ecommerce-unit-economics">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

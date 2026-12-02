@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Contribution per order after product, shipping, packaging, payment and platform fees",
+    "Payment fees as a percent of net price plus a fixed fee per order",
+    "Returns counted as lost net price, with discounts taken off first",
+    "Customer lifetime value, break-even CAC, LTV:CAC and profit per customer",
+    "Break-even ROAS for paid ads, and a split of the net price per order"
+  ],
+  "how": "Net price is `price x (1 - discount)`. Contribution is net price minus product, shipping, packaging, payment fee (`net x fee% + fixed`), platform fee and returns (`net x return rate`). Customer LTV is `contribution x orders`, and break-even ROAS is `net price / contribution`.",
+  "topics": ["ecommerce", "unit-economics", "shopify"]
+}
